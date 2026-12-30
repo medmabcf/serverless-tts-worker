@@ -1,0 +1,14 @@
+*.mp3
+*.wav
+*.zip
+__pycache__/
+tests/
+.git/
+README.md
+test_client.py
+modal_app.py
+.venv/
+venv/
+api_client.py
+API.md
+api_tokens.txt

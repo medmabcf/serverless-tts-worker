@@ -1,0 +1,11 @@
+{
+  "input": {
+    "ref_audio_url": "https://huggingface.co/datasets/Narsil/asr_dummy/resolve/8d141c84e3f84c54cd7bbaa851d24edd0f559734/1.flac",
+    "script": [
+      {"scene": "s01", "section": 0, "start": "0:00.00", "end": "0:04.00", "text": "Hello! My voice has been cloned with Chatterbox Turbo, and I am ready to narrate the script.", "pace": "normal"},
+      {"scene": "s02", "section": 0, "start": "0:04.20", "end": "0:08.00", "text": "Today we look at a claim that could change mathematics forever. [chuckle] Well, maybe.", "pace": "slow"},
+      {"scene": "s03", "section": 1, "start": "0:08.20", "end": "0:11.00", "text": "This line goes into the second section file.", "pace": "fast"}
+    ],
+    "options": {"return_scene_clips": true}
+  }
+}

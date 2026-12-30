@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Secrets: never commit API keys
+.env
+*.env
+secrets.json
+
+# Audio / outputs from testing
+*.mp3
+*.wav
+*.m4a
+*.zip
+output*/
+scene_clips/
+voice_sections/
+
+# Model weights (downloaded during the Docker build, not stored in git)
+models/
+*.safetensors
+*.bin
+*.onnx
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# API tokens (made locally, never commit)
+api_tokens.txt

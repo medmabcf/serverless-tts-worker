@@ -1,0 +1,5 @@
+# Keep Linux line endings in the repo: Windows CRLF breaks Dockerfile and shell lines
+* text=auto eol=lf
+*.mp3 binary
+*.wav binary
+*.zip binary
