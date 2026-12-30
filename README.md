@@ -26,15 +26,15 @@ GET /jobs/{job_id}                    running, done (with the audio) or failed (
 
 | Choice | Why |
 |---|---|
-| Weights built into the Docker image, pinned to one revision | No model download on a billed GPU, and every build is the same |
-| The model loads once on CPU during the build | A broken image fails in the build, not in the first paid job |
+| Weights built into the Docker image, pinned to one revision | No model download on a billed GPU, and every build gets the same weights |
+| The model loads once on CPU during the build | A broken model setup fails in the build, not in the first paid job |
 | CPU container for the API, GPU container for the model | A wrong token, invalid JSON, or an oversized request never starts a GPU |
 | Scale to zero, at most 1 GPU container, 30 minute timeout | The cost has an upper limit |
 | Limits of 20,000 characters per job and 40 MB per request | One job cannot use the GPU for hours |
 | Voices cached by the SHA-256 of the clip, 32 at most | The same voice is encoded once per container, with bounded memory |
 | One handler for Modal and RunPod | Only the launcher is different |
 | `pipeline.py` has no PyTorch import | Parsing, chunking, and audio steps can be tested on a CPU |
-| Every finished job writes a small usage record | Speed, GPU time, and errors per caller, without storing text or audio |
+| Every finished job on Modal writes a small usage record | Speed, GPU time, and errors per caller, without storing text or audio |
 
 ## Measured on Modal (L4, 18 December 2026)
 
@@ -42,7 +42,7 @@ RTF is generation time divided by audio length. Below 1 is faster than real time
 
 | Run | Audio | RTF | Wall time |
 |---|---|---|---|
-| Cold start, preset voice | 3.4 s | 5.78 | 60 s |
+| Cold start, preset voice, speed 1.25 | 3.4 s | 5.78 | 60 s |
 | Warm, own voice clip | 6.46 s | 0.58 | 14 s |
 | Warm, own voice clip (cached), speed 1.25 | 5.18 s | 0.66 | 10 s |
 
